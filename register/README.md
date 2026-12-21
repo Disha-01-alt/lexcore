@@ -89,7 +89,7 @@ The order is set by three tests, in this order:
 
 | Jurisdiction | Why |
 |---|---|
-| United Kingdom | Corpus connector exists (`legislation-uk`). OGL v3, XML API, authoritative English. FSMA s.21 and the Financial Promotion Order feed the finprom pack. Caveat: the FCA Handbook is not on legislation.gov.uk, so it is hash-only until the FCA's reuse terms are confirmed. |
+| United Kingdom | Corpus connector exists (`legislation-uk`). OGL v3, XML API, authoritative English. FSMA s.21 and the Financial Promotion Order feed the finprom pack. Note: the FCA Handbook is not on legislation.gov.uk; its reuse terms are OGL v3.0 with attribution (fca.org.uk/legal, read 2026-12-21). Stays hash-only pending a maintainer decision on store_text. |
 | European Union | Corpus connector exists (`eurlex`). Decision 2011/833/EU reuse, English authentic. The MiCA rule pack. Practical note: EUR-Lex HTML returns an HTTP 202 bot challenge, but the Cellar endpoint (`publications.europa.eu/resource/celex/<CELEX>`) returned every OJ text we tried. |
 | United States | Corpus connector exists (`ecfr`). Public domain. SEC offerings and Reg BI packs. FINRA rules are copyrighted, so hash-only. |
 | India | A large market with authoritative English statutes. s.52(1)(q) of the Copyright Act permits reproducing Acts and gazette matter. Weak points: India Code has no API and is migrating domains, and RBI/SEBI directions are hash-only until their terms are checked. |
@@ -131,7 +131,7 @@ These findings decide `store_text` for every document. The rule in [AGENTS.md](.
 
 | Jurisdiction | Basis | Status |
 |---|---|---|
-| United Kingdom | Open Government Licence v3.0 (legislation.gov.uk footer) | opened |
+| United Kingdom | Open Government Licence v3.0 (legislation.gov.uk footer; FCA Handbook also OGL v3.0 with attribution per fca.org.uk/legal, read 2026-12-21) | opened |
 | European Union | Commission Decision 2011/833/EU | confirmed via legislation.gov.uk's reuse statement; EUR-Lex notice not rendered |
 | Australia | CC BY 4.0 (Federal Register terms; APRA; ASIC). Prescribed attribution wording | opened |
 | Canada | OGL-Canada (laws-lois-xml LICENSE.md). Reproduction of Federal Law Order in addition | opened |
@@ -155,7 +155,7 @@ Saudi Arabia, the UAE and the African Union (au.int is marked "© The African Un
 copyright URLs return 404).
 
 **4. The regulator layer is often unclear even where statutes are free.** Several sources fall outside the statute
-licence and should default to hash-only until checked: the FCA Handbook, FINRA rules, OSFI guidelines and CSA/OSC
+licence and should default to hash-only until checked: FINRA rules, OSFI guidelines and CSA/OSC
 instruments, BaFin circulars (MaRisk, BAIT), the AMF General Regulation and ACPR doctrine, Banca d'Italia circulars and
 CONSOB regulations, RBI and SEBI directions, MAS notices and guidelines, HKMA and SFC guidance, SAMA rules, CBUAE
 regulations, and Bank of England/PRA statements. The exceptions are APRA and ASIC (CC BY 4.0), US agencies (public
